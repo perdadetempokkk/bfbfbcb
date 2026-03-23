@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Tkinter vs CustomTkinter — Comparativo Visual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark:  #1E3D1A;
+    --green-mid:   #2D5A27;
+    --green-btn:   #5A8A59;
+    --green-light: #EDF7EC;
+    --accent:      #E07B39;
+    --bg:          #F4F1EC;
+    --white:       #FFFFFF;
+    --gray:        #666;
+    --border:      #E0D9D1;
+    --tk-header:   #3B5E3A;
+    --tk-bg:       #F0EDE8;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: #222;
+    min-height: 100vh;
+  }
+
+  /* ── CABEÇALHO ── */
+  header {
+    background: var(--green-dark);
+    color: white;
+    padding: 32px 48px 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  header p {
+    color: #8FBF8A;
+    font-size: 0.9rem;
+    margin-left: auto;
+    text-align: right;
+  }
+  .badge {
+    background: var(--accent);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 1300px; margin: 0 auto; padding: 32px 32px 60px; }
+
+  /* ── TÍTULO DE SEÇÃO ── */
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--green-dark);
+    margin-bottom: 24px;
+  }
+
+  /* ── SPLIT DE MOCKUPS ── */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+
+  .mock-wrapper { display: flex; flex-direction: column; gap: 8px; }
+  .mock-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .tag {
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .tag-classic { background: #D5E8D4; color: #2D5A27; }
+  .tag-modern  { background: #DDEEFF; color: #1A5276; }
+
+  /* ── MOCKUP TKINTER CLÁSSICO ── */
+  .window {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,.12);
+    border: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+  }
+
+  /* Tkinter Classic */
+  .tk-bar {
+    background: var(--tk-header);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .tk-bar-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .tk-layout { display: flex; height: 420px; }
+  .tk-sidebar { width: 170px; background: var(--tk-header); color: white; flex-shrink: 0; }
+  .tk-sidebar-logo { padding: 12px 14px; font-size: 11px; opacity: .6; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .tk-nav-btn {
+    padding: 9px 14px;
+    font-size: 12px;
+    cursor: default;
+    display: block;
+    color: #ddd;
+  }
+  .tk-nav-btn.active { background: var(--green-btn); color: white; }
+  .tk-content { background: var(--tk-bg); flex: 1; overflow: hidden; }
+  .tk-hdr { background: var(--tk-header); color: white; padding: 6px 14px; font-size: 11px; opacity: .8; }
+
+  .tk-inner { padding: 14px; }
+  .tk-title { font-size: 14px; font-weight: 700; color: #3B5E3A; margin-bottom: 2px; }
+  .tk-sub   { font-size: 10px; color: #888; margin-bottom: 12px; }
+
+  .tk-cards { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tk-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 12px;
+    text-align: center;
+    flex: 1;
+    font-size: 10px;
+    color: #555;
+  }
+  .tk-card-icon { font-size: 18px; margin-bottom: 2px; }
+  .tk-card-val { font-weight: 700; color: #3B5E3A; font-size: 12px; }
+
+  .tk-tip {
+    background: #EDF5EC;
+    border: 1px solid #d0e4cc;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 11px;
+    color: #444;
+    line-height: 1.5;
+  }
+  .tk-tip-title { font-weight: 700; color: #5A8A59; margin-bottom: 4px; }
+  .tk-btn {
+    background: var(--green-btn);
+    color: white;
+    border: none;
+    padding: 7px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 12px;
+    cursor: default;
+    border-radius: 2px;
+  }
+  .tk-footer { background: var(--tk-header); color: #8FBF8A; font-size: 10px; padding: 5px 14px; text-align: right; }
+
+  /* CustomTkinter Modern */
+  .ctk-bar {
+    background: #1E1E1E;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+    font-size: 12px;
+  }
+  .ctk-bar-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .ctk-layout { display: flex; height: 420px; }
+  .ctk-sidebar { width: 190px; background: var(--green-dark); flex-shrink: 0; display: flex; flex-direction: column; }
+  .ctk-logo-box { background: #1E3D1A; padding: 16px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .ctk-logo { color: white; font-size: 14px; font-weight: 700; }
+  .ctk-logo-sub { color: #8FBF8A; font-size: 9px; margin-top: 2px; }
+  .ctk-nav {
+    color: white;
+    padding: 10px 14px;
+    font-size: 12px;
+    border-radius: 6px;
+    margin: 2px 6px;
+    cursor: default;
+  }
+  .ctk-nav.active { background: rgba(90,138,89,.45); }
+  .ctk-nav-ver { color: #6A9E65; font-size: 9px; padding: 10px 14px; margin-top: auto; }
+  .ctk-content { background: #F5F5F5; flex: 1; overflow: hidden; border-radius: 0; }
+  .ctk-inner { padding: 16px; }
+  .ctk-title { font-size: 17px; font-weight: 700; color: var(--green-dark); margin-bottom: 3px; }
+  .ctk-sub   { font-size: 10px; color: #888; margin-bottom: 14px; }
+
+  .ctk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .ctk-card {
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 10px;
+  }
+  .ctk-card-icon { font-size: 20px; margin-bottom: 3px; }
+  .ctk-card-val { font-weight: 700; font-size: 14px; }
+  .ctk-card-sub { color: #888; margin-top: 2px; }
+
+  .c1 { background: #E8F5E9; } .c1 .ctk-card-val { color: #2D5A27; }
+  .c2 { background: #FFF3E0; } .c2 .ctk-card-val { color: #E07B39; }
+  .c3 { background: #E3F2FD; } .c3 .ctk-card-val { color: #1565C0; }
+  .c4 { background: #F3E5F5; } .c4 .ctk-card-val { color: #6A1B9A; }
+
+  .ctk-tip {
+    background: #EDF7EC;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 11px;
+    color: #444;
+    line-height: 1.5;
+  }
+  .ctk-tip-title { font-weight: 700; color: #2D5A27; margin-bottom: 4px; font-size: 12px; }
+  .ctk-btn {
+    background: var(--green-btn);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 12px;
+    cursor: default;
+    border-radius: 10px;
+  }
+
+  /* ── TABELA COMPARATIVA ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    margin-bottom: 40px;
+    font-size: 13px;
+  }
+  .compare-table thead { background: var(--green-dark); color: white; }
+  .compare-table th { padding: 13px 18px; text-align: left; font-weight: 600; }
+  .compare-table th:first-child { width: 22%; }
+  .compare-table td { padding: 12px 18px; background: white; border-bottom: 1px solid #F0EAE0; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: #FAFAF7; }
+  .compare-table td:first-child { font-weight: 600; color: var(--green-mid); }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .chip-green  { background: #D5F5E3; color: #1A5276; }
+  .chip-orange { background: #FDEBD0; color: #784212; }
+  .chip-blue   { background: #D6EAF8; color: #1A5276; }
+  .chip-gray   { background: #EAEAEA; color: #555; }
+
+  /* ── VEREDICTO ── */
+  .verdict {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .verdict-card {
+    border-radius: 14px;
+    padding: 22px 24px;
+    border: 1.5px solid transparent;
+  }
+  .verdict-classic {
+    background: #F5F0E8;
+    border-color: #C8B89A;
+  }
+  .verdict-modern {
+    background: #EDF7EC;
+    border-color: #A3C9A0;
+  }
+  .verdict-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .verdict-card ul { padding-left: 18px; }
+  .verdict-card li { margin-bottom: 6px; font-size: 13px; color: #444; line-height: 1.4; }
+
+  /* ── RECOMENDAÇÃO ── */
+  .rec {
+    background: var(--green-dark);
+    color: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .rec-icon { font-size: 2.2rem; }
+  .rec h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 6px; }
+  .rec p { font-size: 13px; color: #A8D5A4; line-height: 1.6; }
+  .rec strong { color: white; }
+
+  /* ── INSTALL ── */
+  .install-box {
+    background: #1E1E1E;
+    color: #A8FF90;
+    font-family: 'JetBrains Mono', monospace;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 13px;
+    margin-bottom: 32px;
+  }
+  .install-box .comment { color: #666; }
+  .install-box .cmd { color: #A8FF90; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="section-label" style="color:#6A9E65">Sistema de Auxílio ao Cultivo Doméstico</div>
+    <h1>🌿 Tkinter vs CustomTkinter</h1>
+  </div>
+  <span class="badge">Comparativo de Interfaces</span>
+  <p>Roteiro de Apresentação<br><small>Análise e Projeto de Sistemas</small></p>
+</header>
+
+<div class="container">
+
+  <!-- MOCKUPS LADO A LADO -->
+  <div class="section-label">Mockups Interativos</div>
+  <div class="section-title">Como cada versão aparece</div>
+
+  <div class="split">
+
+    <!-- TKINTER CLÁSSICO -->
+    <div class="mock-wrapper">
+      <div class="mock-label">
+        <span>Tkinter Clássico</span>
+        <span class="tag tag-classic">Sem dependências extras</span>
+        <span class="tag tag-classic">Python built-in</span>
+      </div>
+      <div class="window">
+        <div class="tk-bar">
+          <div class="tk-bar-dot" style="background:#FF5F56"></div>
+          <div class="tk-bar-dot" style="background:#FFBD2E"></div>
+          <div class="tk-bar-dot" style="background:#27C93F"></div>
+          <span style="margin-left:6px">🌱 Guia de Cultivo Doméstico — Tkinter Clássico</span>
+        </div>
+        <div class="tk-layout">
+          <div class="tk-sidebar">
+            <div class="tk-sidebar-logo">MENU</div>
+            <span class="tk-nav-btn active">🏠  Início</span>
+            <span class="tk-nav-btn">🔍  Consultar Guia</span>
+            <span class="tk-nav-btn">🧪  Gerenciar Insumos</span>
+            <span class="tk-nav-btn">💧  Alertas de Rega</span>
+            <span class="tk-nav-btn">📋  Sobre</span>
+          </div>
+          <div class="tk-content">
+            <div class="tk-hdr">🌿 GUIA DE CULTIVO DOMÉSTICO</div>
+            <div class="tk-inner">
+              <div class="tk-title">🌱 Bem-vindo ao Guia de Cultivo</div>
+              <div class="tk-sub">Seu assistente para cultivo urbano inteligente e sustentável.</div>
+              <div class="tk-cards">
+                <div class="tk-card"><div class="tk-card-icon">🌿</div><div class="tk-card-val">4</div>Plantas</div>
+                <div class="tk-card"><div class="tk-card-icon">📅</div><div class="tk-card-val">Mar/Abr</div>Época</div>
+                <div class="tk-card"><div class="tk-card-icon">💧</div><div class="tk-card-val">2</div>Alertas</div>
+                <div class="tk-card"><div class="tk-card-icon">🧪</div><div class="tk-card-val">✓</div>Receitas</div>
+              </div>
+              <div class="tk-tip">
+                <div class="tk-tip-title">💡  Dica do Dia</div>
+                Março e Abril são ótimos meses para plantar tomate cereja e alface em Manaus. Aproveite as chuvas para reduzir a irrigação.
+              </div>
+              <button class="tk-btn">  Consultar Guia de Plantas  </button>
+            </div>
+          </div>
+        </div>
+        <div class="tk-footer">© 2025 CultivApp  |  23/03/2025</div>
+      </div>
+    </div>
+
+    <!-- CUSTOMTKINTER MODERNO -->
+    <div class="mock-wrapper">
+      <div class="mock-label">
+        <span>CustomTkinter Moderno</span>
+        <span class="tag tag-modern">pip install customtkinter</span>
+        <span class="tag tag-modern">Suporte a dark mode</span>
+      </div>
+      <div class="window">
+        <div class="ctk-bar">
+          <div class="ctk-bar-dot" style="background:#FF5F56"></div>
+          <div class="ctk-bar-dot" style="background:#FFBD2E"></div>
+          <div class="ctk-bar-dot" style="background:#27C93F"></div>
+          <span style="margin-left:6px; color:#888">🌱 Guia de Cultivo Doméstico — CustomTkinter</span>
+        </div>
+        <div class="ctk-layout">
+          <div class="ctk-sidebar">
+            <div class="ctk-logo-box">
+              <div class="ctk-logo">🌿 CultivApp</div>
+              <div class="ctk-logo-sub">Sistema de Cultivo Urbano</div>
+            </div>
+            <span class="ctk-nav active">🏠  Início</span>
+            <span class="ctk-nav">🔍  Consultar Guia</span>
+            <span class="ctk-nav">🧪  Gerenciar Insumos</span>
+            <span class="ctk-nav">💧  Alertas de Rega</span>
+            <span class="ctk-nav">📋  Sobre</span>
+            <div class="ctk-nav-ver">v1.0  |  23/03/2025</div>
+          </div>
+          <div class="ctk-content">
+            <div class="ctk-inner">
+              <div class="ctk-title">Bem-vindo ao Guia de Cultivo 🌱</div>
+              <div class="ctk-sub">Seu assistente para cultivo urbano inteligente e sustentável.</div>
+              <div class="ctk-cards">
+                <div class="ctk-card c1"><div class="ctk-card-icon">🌿</div><div class="ctk-card-val">4</div><div class="ctk-card-sub">Plantas</div></div>
+                <div class="ctk-card c2"><div class="ctk-card-icon">📅</div><div class="ctk-card-val">Mar</div><div class="ctk-card-sub">Época</div></div>
+                <div class="ctk-card c3"><div class="ctk-card-icon">💧</div><div class="ctk-card-val">2</div><div class="ctk-card-sub">Alertas</div></div>
+                <div class="ctk-card c4"><div class="ctk-card-icon">🧪</div><div class="ctk-card-val">✓</div><div class="ctk-card-sub">Receitas</div></div>
+              </div>
+              <div class="ctk-tip">
+                <div class="ctk-tip-title">💡  Dica do Dia</div>
+                Março e Abril são ótimos meses para plantar tomate cereja e alface em Manaus. Aproveite as chuvas para reduzir a irrigação.
+              </div>
+              <button class="ctk-btn">  Consultar Guia de Plantas →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TABELA COMPARATIVA -->
+  <div class="section-label">Análise Técnica</div>
+  <div class="section-title">Comparativo Detalhado</div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Critério</th>
+        <th>🖼 Tkinter Clássico</th>
+        <th>✨ CustomTkinter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Instalação</td>
+        <td><span class="chip chip-green">Built-in Python</span> Nenhuma instalação extra necessária.</td>
+        <td><span class="chip chip-blue">pip install customtkinter</span> ~1 MB de dependência.</td>
+      </tr>
+      <tr>
+        <td>Visual</td>
+        <td>Aparência nativa do OS (Windows/Linux/macOS). Pode parecer "antiquado" no Windows 10/11.</td>
+        <td>Design moderno com cantos arredondados, gradientes e animações de hover.</td>
+      </tr>
+      <tr>
+        <td>Temas</td>
+        <td><span class="chip chip-gray">Limitado</span> Personalização manual via <code>configure(bg=...)</code>.</td>
+        <td><span class="chip chip-green">Dark / Light / System</span> Troca em tempo real.</td>
+      </tr>
+      <tr>
+        <td>Widgets</td>
+        <td>Label, Button, Entry, Listbox, Treeview (ttk), Canvas, Frame…</td>
+        <td>Todos do Tkinter + CTkButton, CTkSwitch, CTkSlider, CTkScrollableFrame, CTkComboBox…</td>
+      </tr>
+      <tr>
+        <td>Curva de Aprendizado</td>
+        <td><span class="chip chip-green">Baixa</span> Ampla documentação, exemplos em todo lugar.</td>
+        <td><span class="chip chip-blue">Baixa</span> API muito similar ao Tkinter. Fácil migração.</td>
+      </tr>
+      <tr>
+        <td>Performance</td>
+        <td>Excelente. Muito leve.</td>
+        <td>Muito boa. Mínimo overhead para a beleza que entrega.</td>
+      </tr>
+      <tr>
+        <td>Manutenção</td>
+        <td>Parte do Python padrão. Atualizado com o Python.</td>
+        <td>Projeto ativo no GitHub (~12k ⭐). Atualizado frequentemente.</td>
+      </tr>
+      <tr>
+        <td>Switch / Toggle</td>
+        <td>❌ Não existe nativamente. Requer gambiarra com Canvas.</td>
+        <td>✅ <code>CTkSwitch</code> pronto, bonito e funcional.</td>
+      </tr>
+      <tr>
+        <td>Scrollable Frame</td>
+        <td>⚠️ Exige Canvas + Frame manual (complexo).</td>
+        <td>✅ <code>CTkScrollableFrame</code> nativo, limpo.</td>
+      </tr>
+      <tr>
+        <td>Distribuição (.exe)</td>
+        <td>PyInstaller funciona bem.</td>
+        <td>PyInstaller funciona igualmente bem (inclui assets automático).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- VEREDICTO -->
+  <div class="section-label">Análise Final</div>
+  <div class="section-title">Prós e Contras de Cada Abordagem</div>
+
+  <div class="verdict">
+    <div class="verdict-card verdict-classic">
+      <h3>🖼 Tkinter Clássico <span class="tag tag-classic">Sem dependência</span></h3>
+      <ul>
+        <li>✅ Zero instalação extra — funciona em qualquer Python</li>
+        <li>✅ Documentação vastíssima e comunidade enorme</li>
+        <li>✅ Mais leve; ideal para máquinas com recursos limitados</li>
+        <li>⚠️ Visual "old school" — pode passar impressão de software desatualizado</li>
+        <li>⚠️ Sem suporte nativo a dark mode</li>
+        <li>⚠️ Personalização avançada exige muito código manual</li>
+      </ul>
+    </div>
+    <div class="verdict-card verdict-modern">
+      <h3>✨ CustomTkinter <span class="tag tag-modern">Recomendado</span></h3>
+      <ul>
+        <li>✅ Visual moderno que compete com apps profissionais</li>
+        <li>✅ Dark/Light mode com 1 linha de código</li>
+        <li>✅ Widgets extras prontos: Switch, Slider, ScrollableFrame</li>
+        <li>✅ Migração do Tkinter é quase 1:1 — curva mínima</li>
+        <li>⚠️ Requer instalação via pip (dependência extra)</li>
+        <li>⚠️ Biblioteca de terceiros — atualizações dependem do autor</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RECOMENDAÇÃO FINAL -->
+  <div class="rec">
+    <div class="rec-icon">🏆</div>
+    <div>
+      <h3>Recomendação: CustomTkinter para a apresentação</h3>
+      <p>
+        Para um trabalho acadêmico que também será <strong>demonstrado visualmente</strong>,
+        o CustomTkinter oferece um impacto imediato muito superior. O visual moderno
+        complementa o diagrama UML e reforça a credibilidade técnica do projeto.
+        O overhead é mínimo — um único <code>pip install customtkinter</code> — e a API
+        é quase idêntica ao Tkinter, então o esforço de implementação é o mesmo.
+        <strong>Use o arquivo <code>guia_cultivo_customtkinter.py</code> para a apresentação
+        e mantenha o Tkinter como plano B caso o ambiente não permita instalação de pacotes.</strong>
+      </p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- INSTRUÇÕES DE EXECUÇÃO -->
+  <div class="section-label">Como Executar</div>
+  <div class="section-title">Comandos de Instalação e Execução</div>
+
+  <div class="install-box">
+    <div class="comment"># 1. Instalar CustomTkinter (necessário apenas 1 vez)</div>
+    <div class="cmd">pip install customtkinter</div>
+    <br>
+    <div class="comment"># 2. Executar a versão MODERNA (recomendada para apresentação)</div>
+    <div class="cmd">python guia_cultivo_customtkinter.py</div>
+    <br>
+    <div class="comment"># 3. Executar a versão CLÁSSICA (sem dependências externas)</div>
+    <div class="cmd">python guia_cultivo_tkinter.py</div>
+    <br>
+    <div class="comment"># Dica: para alternar entre dark/light mode no CustomTkinter,</div>
+    <div class="comment"># mude a linha:  ctk.set_appearance_mode("dark")  no topo do arquivo.</div>
+  </div>
+
+</div>
+</body>
+</html>
